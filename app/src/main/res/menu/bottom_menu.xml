@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <item
+        android:id="@+id/bottom_nav_card"
+        android:icon="@mipmap/home"
+        android:title="home" />
+    <item
+        android:id="@+id/bottom_nav_location"
+        android:icon="@mipmap/search"
+        android:title="Search" />
+
+    <item
+        android:id="@+id/bottom_nav_tracker"
+        android:icon="@mipmap/cartz"
+        android:title="cartsz" />
+
+    <item
+        android:id="@+id/bottom_nav_profile"
+        android:icon="@mipmap/profile"
+        android:title="Profile" />
+    <item
+        android:id="@+id/bottom_nav_rewards"
+        android:icon="@mipmap/navigation"
+        android:title="navigation" />
+
+</menu>
