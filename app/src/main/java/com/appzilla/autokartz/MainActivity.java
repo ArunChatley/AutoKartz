@@ -45,6 +45,8 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 container_parts.setVisibility(View.VISIBLE);
                 container_garage.setVisibility(View.GONE);
+                text_finddParts.setBackgroundColor(getResources().getColor(R.color.orange));
+                text_findGarage.setBackgroundColor(getResources().getColor(R.color.md_blue_grey_900));
 
                 FragmentManager fm = getSupportFragmentManager();
                 FragmentTransaction ft = fm.beginTransaction();
@@ -58,6 +60,8 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 container_garage.setVisibility(View.VISIBLE);
                 container_parts.setVisibility(View.GONE);
+                text_findGarage.setBackgroundColor(getResources().getColor(R.color.orange));
+                text_finddParts.setBackgroundColor(getResources().getColor(R.color.md_blue_grey_900));
 
                 FragmentManager fm = getSupportFragmentManager();
                 FragmentTransaction ft = fm.beginTransaction();
