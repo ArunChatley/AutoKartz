@@ -43,6 +43,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
                     android:text="Brand"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -66,6 +67,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
                     android:text="Model"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -89,6 +91,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
                     android:text="Variant"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -112,6 +115,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
                     android:text="Fuel Type"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -135,6 +139,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
                     android:text="Year"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 

@@ -5,11 +5,22 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.support.v4.app.Fragment;
 import android.support.v4.view.ViewPager;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
+import com.androidnetworking.AndroidNetworking;
+import com.androidnetworking.error.ANError;
+import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.autokartz.R;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.Timer;
 import java.util.TimerTask;
@@ -55,11 +66,48 @@ public class FindPartsFragment extends Fragment {
 
         actionViewPager();
 
-
-
+        hotDealList();
 
         return view;
     }
+
+    private void hotDealList() {
+
+        AndroidNetworking.get("http://phpstack-166169-785087.cloudwaysapps.com/api/v1/categories/home?expand=subcategory,adbanner,products")
+                .build()
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        try {
+                            JSONArray categoriesJson=response.getJSONArray("categories");
+
+                            for (int i=0;i<=categoriesJson.length()-1;i++) {
+                                String nameObject = categoriesJson.getJSONObject(i).optString("name");
+
+                                Log.i("Categories ", "" + nameObject);
+                            }
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+
+                            Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+
+                    @Override
+                    public void onError(ANError anError) {
+
+                        Log.i("Error ",""+anError);
+                        Toast.makeText(context, "Error "+anError.toString(), Toast.LENGTH_SHORT).show();
+
+                    }
+                });
+
+
+    }
+
+
+
 
     private void actionViewPager() {
         myCustomPagerAdapter = new MyCustomPagerAdapter(context,images);
@@ -68,10 +116,7 @@ public class FindPartsFragment extends Fragment {
         CircleIndicator indicator=view.findViewById(R.id.indicator);
         indicator.setViewPager(viewPager);
 
-
-
        final Handler handler = new Handler();
-
        final Runnable update = new Runnable() {
             public void run() {
                 if (currentPage == images.length - 1) {
@@ -91,6 +136,4 @@ public class FindPartsFragment extends Fragment {
         }, 3000, 3000);
 
     }
-
-
 }
