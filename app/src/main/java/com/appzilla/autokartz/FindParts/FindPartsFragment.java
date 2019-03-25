@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.support.v4.app.Fragment;
 import android.support.v4.view.ViewPager;
+import android.support.v7.widget.LinearLayoutManager;
+import android.support.v7.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,6 +24,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -38,6 +41,9 @@ public class FindPartsFragment extends Fragment {
     private int images[] = {R.drawable.ic_launcher_background, R.drawable.ic_launcher_background,
             R.drawable.ic_launcher_background, R.drawable.ic_launcher_background};
     private MyCustomPagerAdapter myCustomPagerAdapter;
+    private ArrayList<HotDealsModel> arrayList=new ArrayList<HotDealsModel>();
+    private String nameObject;
+    private RecyclerView recyclerView_hotDeals;
 
     int currentPage = 0;
     Timer timer;
@@ -63,6 +69,7 @@ public class FindPartsFragment extends Fragment {
         view = inflater.inflate(R.layout.fragment_find_parts, container, false);
 
         viewPager =view.findViewById(R.id.viewPager_parts);
+        recyclerView_hotDeals =view.findViewById(R.id.recyclerView_hotDeals);
 
         actionViewPager();
 
@@ -82,9 +89,17 @@ public class FindPartsFragment extends Fragment {
                             JSONArray categoriesJson=response.getJSONArray("categories");
 
                             for (int i=0;i<=categoriesJson.length()-1;i++) {
-                                String nameObject = categoriesJson.getJSONObject(i).optString("name");
+                              nameObject = categoriesJson.getJSONObject(i).optString("name");
 
                                 Log.i("Categories ", "" + nameObject);
+
+                                final LinearLayoutManager layoutManager = new LinearLayoutManager(context);
+                                layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+                                recyclerView_hotDeals.setLayoutManager(layoutManager);
+
+                                HotDealsAdapter calcAdapter = new HotDealsAdapter(ItemList(), context);
+                                recyclerView_hotDeals.setAdapter(calcAdapter);
+
                             }
 
                         } catch (JSONException e) {
@@ -107,6 +122,14 @@ public class FindPartsFragment extends Fragment {
     }
 
 
+    public ArrayList<HotDealsModel> ItemList(){
+
+        HotDealsModel obj1=new HotDealsModel(R.drawable.ic_launcher_background,"My Items",nameObject);
+
+        arrayList.add(obj1);
+
+        return arrayList;
+    }
 
 
     private void actionViewPager() {
