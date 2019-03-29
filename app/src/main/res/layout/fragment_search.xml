@@ -1,16 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".Search.SearchFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="Search Fragment"
-        android:gravity="center"
-        android:textSize="@dimen/_30ssp"/>
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="15dp"
+        android:weightSum="5">
 
-</FrameLayout>
+
+
+
+        <EditText
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_weight="4"
+            android:background="@drawable/profile_background"
+            android:hint="Search Product"
+            android:padding="8dp"
+            android:layout_marginLeft="@dimen/_4sdp"
+            android:layout_marginRight="@dimen/_1sdp"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/md_white_1000"
+            android:textSize="@dimen/_15ssp" />
+
+        <ImageView
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_weight="1"
+            android:src="@mipmap/search"
+            android:background="@color/orange"
+            android:layout_marginRight="@dimen/_4sdp"
+            android:padding="@dimen/_8sdp"
+            android:layout_marginLeft="2dp"/>
+
+    </LinearLayout>
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/recyclerView_searchfrag"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/_6sdp"
+        android:layout_marginRight="@dimen/_6sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginBottom="@dimen/_6sdp">
+
+    </android.support.v7.widget.RecyclerView>
+
+
+</LinearLayout>

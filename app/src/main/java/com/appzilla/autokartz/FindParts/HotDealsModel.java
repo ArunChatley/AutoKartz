@@ -1,44 +1,22 @@
 package com.appzilla.autokartz.FindParts;
 
-import org.w3c.dom.Text;
-
 public class HotDealsModel {
 
-    private int image;
-    private String hotDealItems,headerItem;
+    private String  hotdeal_imageName;
 
 
     public HotDealsModel() {
     }
 
-    public HotDealsModel(int image, String hotDealItems, String headerItem) {
-        this.image = image;
-        this.hotDealItems = hotDealItems;
-        this.headerItem = headerItem;
+    public HotDealsModel(String hotdeal_imageName) {
+        this.hotdeal_imageName = hotdeal_imageName;
     }
 
-
-    public int getImage() {
-        return image;
+    public String getHotdeal_imageName() {
+        return hotdeal_imageName;
     }
 
-    public void setImage(int image) {
-        this.image = image;
-    }
-
-    public String getHotDealItems() {
-        return hotDealItems;
-    }
-
-    public void setHotDealItems(String hotDealItems) {
-        this.hotDealItems = hotDealItems;
-    }
-
-    public String getHeaderItem() {
-        return headerItem;
-    }
-
-    public void setHeaderItem(String headerItem) {
-        this.headerItem = headerItem;
+    public void setHotdeal_imageName(String hotdeal_imageName) {
+        this.hotdeal_imageName = hotdeal_imageName;
     }
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<android.support.v4.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -157,11 +158,42 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_6sdp"
                 android:background="@drawable/round_corners"
                 android:text="Search"
+                android:textStyle="bold"
                 android:textColor="@color/md_white_1000" />
 
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/categories_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginRight="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:background="@color/orange"
+            android:gravity="center"
+            android:padding="@dimen/_8sdp"
+            android:text="Hot Deals"
+            android:textAllCaps="true"
+            android:textColor="@color/md_white_1000"
+            android:textSize="@dimen/_15ssp"
+            android:textStyle="bold" />
+
+
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/recyclerView_hotdeals"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginRight="@dimen/_6sdp"
+            android:padding="@dimen/_4sdp">
+
+        </android.support.v7.widget.RecyclerView>
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -192,7 +224,7 @@
 
 
         <android.support.v7.widget.RecyclerView
-            android:id="@+id/recyclerView_hotDeals"
+            android:id="@+id/recyclerView_Category"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_8sdp"

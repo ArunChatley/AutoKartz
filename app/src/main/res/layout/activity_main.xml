@@ -33,7 +33,7 @@
         android:padding="@dimen/_8sdp"
         android:textSize="@dimen/_15ssp"
         android:gravity="center"
-        android:background="@color/md_blue_grey_900"/>
+        android:background="@color/orange"/>
 
     <TextView
         android:id="@+id/text_findGarage"
@@ -45,7 +45,7 @@
         android:padding="@dimen/_8sdp"
         android:textSize="@dimen/_15ssp"
         android:gravity="center"
-        android:background="@color/orange"/>
+        android:background="@color/md_grey_900"/>
 </LinearLayout>
 
     <!--<android.support.v4.view.ViewPager-->

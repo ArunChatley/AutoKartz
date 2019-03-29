@@ -16,9 +16,8 @@ import android.widget.Toast;
 import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
+import com.appzilla.autokartz.API.Api;
 import com.appzilla.autokartz.R;
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -41,9 +40,10 @@ public class FindPartsFragment extends Fragment {
     private int images[] = {R.drawable.ic_launcher_background, R.drawable.ic_launcher_background,
             R.drawable.ic_launcher_background, R.drawable.ic_launcher_background};
     private MyCustomPagerAdapter myCustomPagerAdapter;
-    private ArrayList<HotDealsModel> arrayList=new ArrayList<HotDealsModel>();
+    private ArrayList<CategoriesModel> arrayList=new ArrayList<CategoriesModel>();
+    private ArrayList<HotDealsModel>hotDealList=new ArrayList<HotDealsModel>();
     private String nameObject;
-    private RecyclerView recyclerView_hotDeals;
+    private RecyclerView recyclerView_Category,recyclerView_hotdeals;
 
     int currentPage = 0;
     Timer timer;
@@ -68,19 +68,67 @@ public class FindPartsFragment extends Fragment {
         // Inflate the layout for this fragment
         view = inflater.inflate(R.layout.fragment_find_parts, container, false);
 
-        viewPager =view.findViewById(R.id.viewPager_parts);
-        recyclerView_hotDeals =view.findViewById(R.id.recyclerView_hotDeals);
+        intializeViews();
+
 
         actionViewPager();
 
-        hotDealList();
+
+        HotDeals();
+        categoriesList();
 
         return view;
     }
 
-    private void hotDealList() {
+    private void intializeViews() {
+        viewPager =view.findViewById(R.id.viewPager_parts);
+        recyclerView_Category =view.findViewById(R.id.recyclerView_Category);
+        recyclerView_hotdeals =view.findViewById(R.id.recyclerView_hotdeals);
+    }
 
-        AndroidNetworking.get("http://phpstack-166169-785087.cloudwaysapps.com/api/v1/categories/home?expand=subcategory,adbanner,products")
+    private void HotDeals() {
+
+        AndroidNetworking.get(Api.Hot_DEALS)
+                .build()
+                .getAsJSONObject(new JSONObjectRequestListener() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+                        try {
+                           JSONArray hotdealArray=response.getJSONArray("hotdeals");
+                           for (int i=0;i<=hotdealArray.length()-1;i++){
+
+                               String image_name=hotdealArray.getJSONObject(i).optString("image");
+
+                               Log.i("image_name ",""+image_name);
+
+    recyclerView_hotdeals.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.HORIZONTAL,false));
+                              hotDealList.add(new HotDealsModel(image_name));
+
+                              HotDealsAdpater hotDealsAdpater=new HotDealsAdpater(context,hotDealList);
+
+
+                               recyclerView_hotdeals.setAdapter(hotDealsAdpater);
+//                               Toast.makeText(context, ""+hotdealArray.toString(), Toast.LENGTH_SHORT).show();
+
+                           }
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+
+                    @Override
+                    public void onError(ANError anError) {
+                        Toast.makeText(context, "Error "+anError, Toast.LENGTH_SHORT).show();
+
+                    }
+                });
+    }
+
+    private void categoriesList() {
+
+        AndroidNetworking.get(Api.CATEGORIES)
                 .build()
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override
@@ -91,14 +139,21 @@ public class FindPartsFragment extends Fragment {
                             for (int i=0;i<=categoriesJson.length()-1;i++) {
                               nameObject = categoriesJson.getJSONObject(i).optString("name");
 
+                              for (int j=0;j<=nameObject.length()-1;j++){
+
+          String subcategoryNAme=categoriesJson.getJSONObject(i).getJSONArray("subcategory").optString(j);
+                                Log.i("subcategoryNAme ",""+subcategoryNAme);
+
+                              }
+
                                 Log.i("Categories ", "" + nameObject);
 
                                 final LinearLayoutManager layoutManager = new LinearLayoutManager(context);
                                 layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                                recyclerView_hotDeals.setLayoutManager(layoutManager);
+                                recyclerView_Category.setLayoutManager(layoutManager);
 
-                                HotDealsAdapter calcAdapter = new HotDealsAdapter(ItemList(), context);
-                                recyclerView_hotDeals.setAdapter(calcAdapter);
+                                CategoriesAdapter calcAdapter = new CategoriesAdapter(ItemList(), context);
+                                recyclerView_Category.setAdapter(calcAdapter);
 
                             }
 
@@ -117,16 +172,13 @@ public class FindPartsFragment extends Fragment {
 
                     }
                 });
-
-
     }
 
 
-    public ArrayList<HotDealsModel> ItemList(){
+    public ArrayList<CategoriesModel> ItemList(){
+            CategoriesModel obj1 = new CategoriesModel(R.drawable.ic_launcher_background, R.drawable.ic_launcher_background, nameObject, "My Items");
 
-        HotDealsModel obj1=new HotDealsModel(R.drawable.ic_launcher_background,"My Items",nameObject);
-
-        arrayList.add(obj1);
+            arrayList.add(obj1);
 
         return arrayList;
     }
@@ -156,7 +208,7 @@ public class FindPartsFragment extends Fragment {
             public void run() {
                 handler.post(update);
             }
-        }, 3000, 3000);
+        }, 4000, 4000);
 
     }
 }

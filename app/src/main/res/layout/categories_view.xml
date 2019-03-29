@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/categories_header"
+        android:layout_width="@dimen/_315sdp"
+        android:layout_height="wrap_content"
+        android:text="Categories"
+        android:textStyle="bold"
+        android:textColor="@color/md_grey_900"
+        android:padding="@dimen/_8sdp"
+        android:textSize="@dimen/_18ssp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:gravity="start"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_2sdp"
+        android:background="@color/color_orange"/>
+
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/child_recycleView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+    </android.support.v7.widget.RecyclerView>
+
+    <TextView
+        android:id="@+id/categories_items"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="First Items"
+        android:textColor="@color/md_grey_900"
+        android:padding="@dimen/_8sdp"
+        android:textSize="@dimen/_15ssp"
+        android:layout_marginTop="@dimen/_6sdp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+    <ImageView
+        android:id="@+id/categories_images"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:src="@mipmap/ic_launcher"
+        android:scaleType="fitXY"
+        android:layout_margin="@dimen/_2sdp" />
+
+    <ImageView
+        android:id="@+id/categories_img"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:src="@mipmap/ic_launcher"
+        android:scaleType="fitXY"
+        android:layout_margin="@dimen/_2sdp" />
+
+    </LinearLayout>
+
+</LinearLayout>
