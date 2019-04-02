@@ -14,9 +14,9 @@ import com.appzilla.autokartz.R;
 
 public class MyCustomPagerAdapter extends PagerAdapter {
 
-    Context context;
-    int images[];
-    LayoutInflater layoutInflater;
+    private Context context;
+    private int images[];
+    private LayoutInflater layoutInflater;
 
     public MyCustomPagerAdapter(Context context, int[] images) {
         this.context = context;
@@ -32,7 +32,7 @@ public class MyCustomPagerAdapter extends PagerAdapter {
     @Override
     public boolean isViewFromObject(@NonNull View view, @NonNull Object object) {
 
-        return view==((LinearLayout)object);
+        return view == ((LinearLayout) object);
     }
 
 

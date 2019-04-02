@@ -1,14 +1,19 @@
-package com.appzilla.autokartz.FindParts;
+package com.appzilla.autokartz.FindParts.Categories;
 
 import android.content.Context;
 import android.support.annotation.NonNull;
+import android.support.v4.view.ViewPager;
 import android.support.v7.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import com.appzilla.autokartz.API.Api;
+import com.appzilla.autokartz.FindParts.CategoriesPagerAdapter;
 import com.appzilla.autokartz.R;
+
 import java.util.ArrayList;
 
 public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.MyViewHolder> {
@@ -43,9 +48,14 @@ public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.My
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
         holder.categories_images.setImageResource(arrayList.get(position).getImage());
-        holder.categories_items.setText(arrayList.get(position).getCategoriesItem());
         holder.categories_header.setText(arrayList.get(position).getCategoriesHeader());
-        holder.categories_img.setImageResource(arrayList.get(position).getImage_two());
+
+
+        String image_url= Api.BANNER_IMAGE_ROUTE+arrayList.get(position).getBannerName();
+
+
+
+        holder.categories_ViewPager.setAdapter(new CategoriesPagerAdapter(context,arrayList));
 
     }
 
@@ -56,16 +66,16 @@ public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.My
 
     class MyViewHolder extends RecyclerView.ViewHolder{
 
-        ImageView categories_images,categories_img;
-        TextView categories_items,categories_header;
+        ImageView categories_images;
+        ViewPager categories_ViewPager;
+        TextView categories_header;
 
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
 
             categories_images=itemView.findViewById(R.id.categories_images);
-            categories_img=itemView.findViewById(R.id.categories_img);
-            categories_items=itemView.findViewById(R.id.categories_items);
+            categories_ViewPager=itemView.findViewById(R.id.categories_ViewPager);
             categories_header=itemView.findViewById(R.id.categories_header);
 
         }

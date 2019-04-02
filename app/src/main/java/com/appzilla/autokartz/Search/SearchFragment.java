@@ -18,8 +18,8 @@ import com.androidnetworking.AndroidNetworking;
 import com.androidnetworking.error.ANError;
 import com.androidnetworking.interfaces.JSONObjectRequestListener;
 import com.appzilla.autokartz.API.Api;
-import com.appzilla.autokartz.FindParts.HotDealsAdpater;
-import com.appzilla.autokartz.FindParts.HotDealsModel;
+import com.appzilla.autokartz.FindParts.HotDeals.HotDealsAdpater;
+import com.appzilla.autokartz.FindParts.HotDeals.HotDealsModel;
 import com.appzilla.autokartz.R;
 
 import org.json.JSONArray;

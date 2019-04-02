@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.v4.widget.NestedScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<android.support.v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -22,9 +21,37 @@
             android:layout_marginTop="@dimen/_2sdp"
             android:orientation="vertical">
 
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_120sdp"
+                android:layout_marginTop="@dimen/_4sdp">
+
+                <android.support.v4.view.ViewPager
+                    android:id="@+id/viewPager_firstBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentLeft="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginTop="@dimen/_8sdp">
+
+                </android.support.v4.view.ViewPager>
+
+                <me.relex.circleindicator.CircleIndicator
+                    android:id="@+id/indicator_firstBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_alignParentBottom="true">
+
+                </me.relex.circleindicator.CircleIndicator>
+
+
+            </RelativeLayout>
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
                 android:background="@color/app_color"
                 android:padding="@dimen/_10sdp"
                 android:text="Search by brand"
@@ -43,8 +70,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:text="Brand"
-                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -67,8 +94,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:text="Model"
-                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -91,8 +118,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:text="Variant"
-                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -115,8 +142,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
+                    android:paddingLeft="@dimen/_4sdp"
                     android:text="Fuel Type"
-                    android:paddingLeft="@dimen/_4sdp"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -139,8 +166,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="0.5"
-                    android:text="Year"
                     android:paddingLeft="@dimen/_4sdp"
+                    android:text="Year"
                     android:textColor="@color/app_color"
                     android:textSize="@dimen/_15ssp" />
 
@@ -161,8 +188,8 @@
                 android:layout_marginBottom="@dimen/_6sdp"
                 android:background="@drawable/round_corners"
                 android:text="Search"
-                android:textStyle="bold"
-                android:textColor="@color/md_white_1000" />
+                android:textColor="@color/md_white_1000"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
@@ -171,8 +198,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginLeft="@dimen/_6sdp"
-            android:layout_marginRight="@dimen/_6sdp"
             android:layout_marginTop="@dimen/_6sdp"
+            android:layout_marginRight="@dimen/_6sdp"
             android:background="@color/orange"
             android:gravity="center"
             android:padding="@dimen/_8sdp"
@@ -187,10 +214,10 @@
             android:id="@+id/recyclerView_hotdeals"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:layout_marginBottom="@dimen/_8sdp"
             android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_8sdp"
             android:layout_marginRight="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
             android:padding="@dimen/_4sdp">
 
         </android.support.v7.widget.RecyclerView>
@@ -198,7 +225,7 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="@dimen/_120sdp"
-            android:layout_marginTop="@dimen/_6sdp">
+            android:layout_marginTop="@dimen/_4sdp">
 
             <android.support.v4.view.ViewPager
                 android:id="@+id/viewPager_parts"
@@ -230,6 +257,77 @@
             android:layout_marginTop="@dimen/_8sdp"
             android:layout_marginBottom="@dimen/_8sdp" />
 
+
+        <TextView
+            android:id="@+id/parts_autoNews"
+            android:layout_width="@dimen/_315sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:gravity="start"
+            android:padding="@dimen/_8sdp"
+            android:text="Auto News"
+            android:textAllCaps="true"
+            android:textColor="@color/md_grey_900"
+            android:textSize="@dimen/_18ssp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_2sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:background="@color/color_orange" />
+
+        <android.support.v7.widget.RecyclerView
+            android:id="@+id/recyclerView_autoNews"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"></android.support.v7.widget.RecyclerView>
+
+
+        <TextView
+            android:id="@+id/parts_AskOurExpert"
+            android:layout_width="@dimen/_315sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:gravity="start"
+            android:padding="@dimen/_8sdp"
+            android:text="Ask Our Expert"
+            android:textAllCaps="true"
+            android:textColor="@color/md_grey_900"
+            android:textSize="@dimen/_18ssp"
+            android:textStyle="bold" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_2sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:background="@color/color_orange" />
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_80sdp"
+            android:layout_marginRight="@dimen/_6sdp"
+            android:layout_marginLeft="@dimen/_6sdp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:background="@drawable/layout_background"
+            android:hint="Send Your Query"
+            android:padding="@dimen/_6sdp"
+            android:textColorHint="@color/app_color"
+            android:textSize="@dimen/_16ssp" />
+
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="left"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginLeft="@dimen/_8sdp"
+            android:layout_marginRight="@dimen/_8sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:background="@drawable/round_corners"
+            android:text="Send"
+            android:textColor="@color/md_white_1000"
+            android:textStyle="bold" />
 
     </LinearLayout>
 </android.support.v4.widget.NestedScrollView>

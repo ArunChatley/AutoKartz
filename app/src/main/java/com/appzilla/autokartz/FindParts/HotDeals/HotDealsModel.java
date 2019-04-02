@@ -1,4 +1,4 @@
-package com.appzilla.autokartz.FindParts;
+package com.appzilla.autokartz.FindParts.HotDeals;
 
 public class HotDealsModel {
 

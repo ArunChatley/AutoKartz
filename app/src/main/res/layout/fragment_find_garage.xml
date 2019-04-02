@@ -1,16 +1,317 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<android.support.v4.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".FindGarage.FindGarageFragment">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".FindGarage.FindGarageFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="Garage Screen"
-        android:textSize="@dimen/_50ssp"
-        android:gravity="center"/>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:orientation="vertical">
 
-</FrameLayout>
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_120sdp"
+            android:layout_marginTop="@dimen/_4sdp">
+
+            <android.support.v4.view.ViewPager
+                android:id="@+id/garage_firstViewpager"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentStart="true"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginTop="@dimen/_8sdp">
+
+            </android.support.v4.view.ViewPager>
+
+            <me.relex.circleindicator.CircleIndicator
+                android:id="@+id/garage_indicator"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_alignParentBottom="true">
+
+            </me.relex.circleindicator.CircleIndicator>
+
+
+        </RelativeLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/app_color"
+            android:padding="@dimen/_10sdp"
+            android:text="Garage Finder"
+            android:textAlignment="center"
+            android:textAllCaps="true"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:textColor="@color/color_white"
+            android:textSize="@dimen/_18ssp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/_8sdp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:text="Search"
+                android:paddingLeft="@dimen/_4sdp"
+                android:textColor="@color/app_color"
+                android:textSize="@dimen/_15ssp" />
+
+            <EditText
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_rectangle"
+                android:padding="@dimen/_5sdp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/_8sdp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:text="Location"
+                android:paddingLeft="@dimen/_4sdp"
+                android:textColor="@color/app_color"
+                android:textSize="@dimen/_15ssp" />
+
+            <EditText
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_rectangle"
+                android:padding="@dimen/_5sdp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="@dimen/_8sdp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:text="Category"
+                android:paddingLeft="@dimen/_4sdp"
+                android:textColor="@color/app_color"
+                android:textSize="@dimen/_15ssp" />
+
+            <EditText
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_rectangle"
+                android:padding="@dimen/_5sdp" />
+
+        </LinearLayout>
+
+
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:background="@drawable/round_corners"
+            android:text="Search"
+            android:textStyle="bold"
+            android:textColor="@color/md_white_1000" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/garage_header"
+        android:layout_width="@dimen/_315sdp"
+        android:layout_height="wrap_content"
+        android:text="Garage"
+        android:textStyle="bold"
+        android:textColor="@color/md_grey_900"
+        android:padding="@dimen/_8sdp"
+        android:textSize="@dimen/_18ssp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:gravity="start"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:background="@color/color_orange"/>
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/recyclerView_garage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:layout_marginLeft="@dimen/_6sdp"
+        android:layout_marginRight="@dimen/_6sdp"
+        android:padding="@dimen/_4sdp">
+
+    </android.support.v7.widget.RecyclerView>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_120sdp"
+        android:layout_marginTop="@dimen/_4sdp">
+
+        <android.support.v4.view.ViewPager
+            android:id="@+id/garage_secondViewpager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="@dimen/_6sdp">
+
+        </android.support.v4.view.ViewPager>
+
+        <me.relex.circleindicator.CircleIndicator
+            android:id="@+id/garage_secondIndicator"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_alignParentBottom="true">
+
+        </me.relex.circleindicator.CircleIndicator>
+    </RelativeLayout>
+
+
+    <TextView
+        android:id="@+id/garage_serviceGuide"
+        android:layout_width="@dimen/_315sdp"
+        android:layout_height="wrap_content"
+        android:text="Service Guide"
+        android:textStyle="bold"
+        android:textColor="@color/md_grey_900"
+        android:padding="@dimen/_8sdp"
+        android:textSize="@dimen/_18ssp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:gravity="start"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:background="@color/color_orange"/>
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/recyclerView_serviceGuide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+    </android.support.v7.widget.RecyclerView>
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_120sdp"
+        android:layout_marginTop="@dimen/_4sdp">
+
+        <android.support.v4.view.ViewPager
+            android:id="@+id/garage_thirdViewpager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="@dimen/_6sdp">
+
+        </android.support.v4.view.ViewPager>
+
+        <me.relex.circleindicator.CircleIndicator
+            android:id="@+id/garage_thirdIndicator"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_alignParentBottom="true">
+
+        </me.relex.circleindicator.CircleIndicator>
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/garage_bookings"
+        android:layout_width="@dimen/_315sdp"
+        android:layout_height="wrap_content"
+        android:text="Bookings"
+        android:textStyle="bold"
+        android:textColor="@color/md_grey_900"
+        android:padding="@dimen/_8sdp"
+        android:textSize="@dimen/_18ssp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:gravity="start"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:background="@color/color_orange"/>
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/recyclerView_bookings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_3sdp">
+    </android.support.v7.widget.RecyclerView>
+
+
+    <TextView
+        android:id="@+id/garage_JobCard"
+        android:layout_width="@dimen/_315sdp"
+        android:layout_height="wrap_content"
+        android:text="Job Card"
+        android:textStyle="bold"
+        android:textColor="@color/md_grey_900"
+        android:padding="@dimen/_8sdp"
+        android:textSize="@dimen/_18ssp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:gravity="start"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:background="@color/color_orange"/>
+
+    <TextView
+        android:id="@+id/garage_VehicleTrack"
+        android:layout_width="@dimen/_315sdp"
+        android:layout_height="wrap_content"
+        android:text="Vehicle Tracking"
+        android:textStyle="bold"
+        android:textColor="@color/md_grey_900"
+        android:padding="@dimen/_8sdp"
+        android:textSize="@dimen/_18ssp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:gravity="start"/>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_2sdp"
+        android:layout_marginBottom="@dimen/_20sdp"
+        android:background="@color/color_orange"/>
+
+
+</LinearLayout>
+</android.support.v4.widget.NestedScrollView>

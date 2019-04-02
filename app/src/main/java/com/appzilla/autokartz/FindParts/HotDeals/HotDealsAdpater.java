@@ -1,4 +1,4 @@
-package com.appzilla.autokartz.FindParts;
+package com.appzilla.autokartz.FindParts.HotDeals;
 
 import android.content.Context;
 import android.support.annotation.NonNull;
@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 
+import com.appzilla.autokartz.API.Api;
 import com.appzilla.autokartz.R;
 import com.bumptech.glide.Glide;
 
@@ -42,7 +43,7 @@ public class HotDealsAdpater extends RecyclerView.Adapter<HotDealsAdpater.HotDea
     public void onBindViewHolder(@NonNull HotDealViewHolder hotDealViewHolder, int i) {
 //        hotDealViewHolder.image_hotdeal.setImageResource();
 
-        String url= "http://phpstack-166169-785087.cloudwaysapps.com/admin/uploads/main_products/"
+        String url= Api.HOT_DEALS_PRODUCTS_IMAGE_ROUTE
                 +arrayList.get(i).getHotdeal_imageName();
 
         Glide.with(context).load(url).into(hotDealViewHolder.image_hotdeal);

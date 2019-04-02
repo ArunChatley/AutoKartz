@@ -82,6 +82,8 @@ public class MainActivity extends AppCompatActivity {
                     case R.id.bottom_nav_home:
                         container_parts.setVisibility(View.VISIBLE);
                         layout_findText.setVisibility(View.VISIBLE);
+                        text_finddParts.setBackgroundColor(getResources().getColor(R.color.orange));
+                        text_findGarage.setBackgroundColor(getResources().getColor(R.color.md_blue_grey_900));
                         FragmentManager fm = getSupportFragmentManager();
                         FragmentTransaction ft = fm.beginTransaction();
                         ft.replace(R.id.container_parts, new FindPartsFragment());
