@@ -2,39 +2,38 @@ package com.appzilla.autokartz.FindParts.Categories;
 
 import org.w3c.dom.Text;
 
+import java.util.ArrayList;
+
 public class CategoriesModel {
 
     private int image;
-    private int imageBanner [];
-    private String categoriesHeader,bannerName;
+    private String categoriesHeader;
+    private ArrayList<String> imgArray;
 
 
     public CategoriesModel() {
     }
 
-
-    public CategoriesModel(int image, String categoriesHeader, String bannerName) {
+    public CategoriesModel(int image, String categoriesHeader, ArrayList<String> imgArray) {
         this.image = image;
         this.categoriesHeader = categoriesHeader;
-        this.bannerName = bannerName;
+        this.imgArray = imgArray;
     }
 
-    public CategoriesModel(int image, int[] imageBanner, String categoriesHeader) {
-        this.image = image;
-        this.imageBanner = imageBanner;
-        this.categoriesHeader = categoriesHeader;
+//    public CategoriesModel(int image, String categoriesHeader, String[] bannerName) {
+//        this.image = image;
+//        this.categoriesHeader = categoriesHeader;
+//        this.bannerName = bannerName;
+//    }
+
+
+    public ArrayList<String> getImgArray() {
+        return imgArray;
     }
 
-    public String getBannerName() {
-        return bannerName;
+    public void setImgArray(ArrayList<String> imgArray) {
+        this.imgArray = imgArray;
     }
-
-    public void setBannerName(String bannerName) {
-        this.bannerName = bannerName;
-    }
-
-
-
 
     public int getImage() {
         return image;
@@ -44,14 +43,6 @@ public class CategoriesModel {
         this.image = image;
     }
 
-    public int[] getImageBanner() {
-        return imageBanner;
-    }
-
-    public void setImageBanner(int[] imageBanner) {
-        this.imageBanner = imageBanner;
-    }
-
     public String getCategoriesHeader() {
         return categoriesHeader;
     }
@@ -59,4 +50,6 @@ public class CategoriesModel {
     public void setCategoriesHeader(String categoriesHeader) {
         this.categoriesHeader = categoriesHeader;
     }
+
+
 }

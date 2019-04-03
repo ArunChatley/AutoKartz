@@ -90,13 +90,17 @@ public class SearchFragment extends Fragment {
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
-                            Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
+
+//                            Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
                         }
                     }
 
                     @Override
                     public void onError(ANError anError) {
-                        Toast.makeText(context, "Error "+anError, Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
+
+//                        Toast.makeText(context, "Error "+anError, Toast.LENGTH_SHORT).show();
 
                     }
                 });

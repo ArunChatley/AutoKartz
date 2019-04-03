@@ -18,19 +18,19 @@ import java.util.ArrayList;
 public class CategoriesPagerAdapter extends PagerAdapter {
     private Context context;
     private String[] banner_imageUrls;
-    private ArrayList<CategoriesModel> arrayList=new ArrayList<>();
+    private ArrayList<String> arrayList=new ArrayList<>();
     private LayoutInflater layoutInflater;
 
 
-    public CategoriesPagerAdapter(Context context, ArrayList<CategoriesModel> arrayList) {
+    public CategoriesPagerAdapter(Context context, ArrayList<String> arrayList) {
         this.context = context;
         this.arrayList = arrayList;
     }
 
-    public CategoriesPagerAdapter(Context context, String[] banner_imageUrls) {
-        this.context = context;
-        this.banner_imageUrls = banner_imageUrls;
-    }
+//    public CategoriesPagerAdapter(Context context, String[] banner_imageUrls) {
+//        this.context = context;
+//        this.banner_imageUrls = banner_imageUrls;
+//    }
 
 
 
@@ -52,13 +52,13 @@ public class CategoriesPagerAdapter extends PagerAdapter {
         ImageView imageView=new ImageView(context);
 
         Picasso.get()
-                .load( Api.BANNER_IMAGE_ROUTE+arrayList.get(position).getBannerName())
+                .load( Api.BANNER_IMAGE_ROUTE+arrayList.get(position))
                 .fit()
                 .centerCrop()
                 .into(imageView);
         container.addView(imageView);
 
-        Log.i("HamARI iMAGES KA uRL ",""+Api.BANNER_IMAGE_ROUTE+arrayList.get(position).getBannerName());
+        Log.i("HamARI iMAGES KA uRL ",""+Api.BANNER_IMAGE_ROUTE+arrayList.get(position));
         return imageView;
 
     }

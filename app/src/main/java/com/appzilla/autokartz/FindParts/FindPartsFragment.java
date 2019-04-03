@@ -58,7 +58,8 @@ public class FindPartsFragment extends Fragment {
     private ArrayList<CategoriesModel> arrayList = new ArrayList<CategoriesModel>();
     private ArrayList<HotDealsModel> hotDealList = new ArrayList<HotDealsModel>();
     private ArrayList<AutoNewsModel> autoNewsList=new ArrayList<AutoNewsModel>();
-    private String nameObject,bannerName;
+    private String nameObject,imageProduct;
+    private ArrayList<String> bannerName=new ArrayList<String>();
     private RecyclerView recyclerView_Category, recyclerView_hotdeals,recyclerView_autoNews;
 
     int currentPage = 0;
@@ -91,7 +92,9 @@ public class FindPartsFragment extends Fragment {
         actionViewPager();
 
         HotDeals();
+
         categoriesList();
+
         autoNewsList();
 
         return view;
@@ -136,19 +139,26 @@ public class FindPartsFragment extends Fragment {
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
-                            Toast.makeText(context, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
+//                            Toast.makeText(context, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, "Something went Wrong ", Toast.LENGTH_SHORT).show();
                         }
                     }
 
                     @Override
                     public void onError(ANError anError) {
-                        Toast.makeText(context, "Error " + anError, Toast.LENGTH_SHORT).show();
+//                        Toast.makeText(context, "Error find" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Something went wrong" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
+                        Log.i("Error find parts ",""+anError.getErrorBody());
 
                     }
                 });
     }
 
     private void categoriesList() {
+
+//        arrayList.add(new CategoriesModel(R.drawable.banner_kartz,"Accessories","Abc"));
+//        recyclerView_Category.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
+
         final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
         dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
         dialog.setMessage("Loading ......");
@@ -163,40 +173,55 @@ public class FindPartsFragment extends Fragment {
                             JSONArray categoriesJson = response.getJSONArray("categories");
 
                             for (int i = 0; i <= categoriesJson.length() - 1; i++) {
+
+
                                 nameObject = categoriesJson.getJSONObject(i).optString("name");
 
-                                JSONArray adbannerArray=categoriesJson.getJSONObject(0).getJSONArray("adbanner");
+                                JSONArray adbannerArray=categoriesJson.getJSONObject(i).getJSONArray("adbanner");
+                                JSONArray productsArray=categoriesJson.getJSONObject(i).getJSONArray("products");
 
                                 for (int j=0;j<=adbannerArray.length()-1;j++){
-                                    bannerName=adbannerArray.getJSONObject(j).optString("name");
+
+                                    bannerName.add(adbannerArray.getJSONObject(j).optString("name"));
+
+                                }
+
+                                for (int j=0;j<=productsArray.length()-1;j++){
+                                    imageProduct=adbannerArray.getJSONObject(j).optString("image");
 
                                 }
 
 
-                                final LinearLayoutManager layoutManager = new LinearLayoutManager(context);
-                                layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                                recyclerView_Category.setLayoutManager(layoutManager);
 
-                                CategoriesAdapter calcAdapter = new CategoriesAdapter(ItemList(), context);
-                                recyclerView_Category.setAdapter(calcAdapter);
-
-                                dialog.dismiss();
+                                arrayList.add(new CategoriesModel(R.drawable.bearing,nameObject,bannerName));
 
                             }
+
+
+                            final LinearLayoutManager layoutManager = new LinearLayoutManager(context);
+                            layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+                            recyclerView_Category.setLayoutManager(layoutManager);
+
+                            CategoriesAdapter calcAdapter = new CategoriesAdapter(arrayList, context);
+                            recyclerView_Category.setAdapter(calcAdapter);
+
+                            dialog.dismiss();
 
                         } catch (JSONException e) {
                             e.printStackTrace();
 
-                            Toast.makeText(context, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
+//                            Toast.makeText(context, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
                             dialog.dismiss();
                         }
                     }
 
                     @Override
                     public void onError(ANError anError) {
+                        Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
 
                         Log.i("Error ", "" + anError);
-                        Toast.makeText(context, "Error " + anError.toString(), Toast.LENGTH_SHORT).show();
+//                        Toast.makeText(context, "Error " + anError.toString(), Toast.LENGTH_SHORT).show();
                         dialog.dismiss();
 
                     }
@@ -213,13 +238,13 @@ public class FindPartsFragment extends Fragment {
     }
 
 
-    public ArrayList<CategoriesModel> ItemList() {
-        CategoriesModel obj1 = new CategoriesModel(R.drawable.autokartz, nameObject,bannerName);
-
-        arrayList.add(obj1);
-
-        return arrayList;
-    }
+//    public ArrayList<CategoriesModel> ItemList() {
+//        CategoriesModel obj1 = new CategoriesModel(R.drawable.autokartz, nameObject,bannerName);
+//
+//        arrayList.add(obj1);
+//
+//        return arrayList;
+//    }
 
     private void viewPagerFirstBanner() {
         myCustomPagerAdapter = new MyCustomPagerAdapter(context, images);
