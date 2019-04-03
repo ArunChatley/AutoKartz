@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:layout_marginLeft="@dimen/_10sdp"
+        android:layout_marginRight="@dimen/_8sdp"
+        android:background="@drawable/layout_background">
+    <TextView
+        android:id="@+id/faqs_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/md_grey_300"
+        android:padding="@dimen/_8sdp"
+        android:textStyle="bold"
+        android:text="What is faqs ?"
+        android:textAllCaps="true"
+        android:textColor="@color/md_black_1000"
+        android:textSize="@dimen/_15ssp" />
+
+        <TextView
+            android:id="@+id/faqs_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/md_white_1000"
+            android:padding="@dimen/_8sdp"
+            android:text="Answer faqs "
+            android:textColor="@color/md_black_1000"
+            android:textSize="@dimen/_15ssp" />
+
+    </LinearLayout>
+
+</LinearLayout>

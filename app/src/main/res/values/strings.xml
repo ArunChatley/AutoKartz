@@ -16,4 +16,37 @@
     <string name="callCenter">Call Center (10am -7pm working days +91 97079-97079)</string>
     <string name="customerSupport">For Customer Support \ncustomercare@autokartz.com</string>
     <string name="vistingCard">For Sales / Business Relations \n contactus@autokartz.com</string>
+
+
+    <string name="ques1">WHAT IS AUTOKARTZ.COM</string>
+    <string name="ques2">WHAT KIND OF SERVICES DO WE OFFER?</string>
+    <string name="ques3">HOW CAN I CHANGE MY SHIPPING ADDRESS?</string>
+    <string name="ques4">WHAT HAPPENS IF THERES BEEN A DELIVERY MISHAP TO MY ORDER? (DAMAGED OR LOST DELIVERY)</string>
+    <string name="ques5">HOW CAN I TRACK MY ORDERS and PAYMENT?</string>
+    <string name="ques6">HOW LONG WILL IT TAKE FOR MY ORDER TO ARRIVE AFTER I MAKE PAYMENT?</string>
+    <string name="ques7">HOW DO I FIND THE RIGHT PART FOR MY CAR?</string>
+    <string name="ques8">HOW LONG WILL IT TAKE FOR MY ACCOUNT TO BE ACTIVATED?</string>
+    <string name="ques9">What are the main benefits of Autokartz.com?</string>
+    <string name="ques10">How can I view my order status?</string>
+    <string name="ques11">Can I change or cancel an order?</string>
+    <string name="ques12">Do you have a catalog with all of your parts available?</string>
+    <string name="ques13">How private and secure is my information?</string>
+    <string name="ques14">Will I receive notification when my order ships?</string>
+
+    <string name="ans1">AutoKartz.com is a one stop shop for all car needs. This is a platform which covers very vertical of vehicle ownership. The website allows its users to buy all types of auto accessories, spare parts at wholesale rates. The user can also get their car serviced, repaired, customized and sold all on the same platform. We intend to make car ownership as hassle free as possible.</string>
+    <string name="ans2">TradeKartz.com – a Business-to-Business wing of AutoKartz Internet Private Limited, is the largest one-stop online marketplace for all Imported, OE, Aftermarket, Genuine Car Spare Parts and Accessories available for all car brands and models.</string>
+    <string name="ans3">By default, the last used shipping address will be saved into to your account. When you are checking out your order, the default shipping address will be displayed and you have the option to amend it if you need to.</string>
+    <string name="ans4">We take such matters very seriously and will look into individual cases thoroughly. Any product should not be thrown away before taking photo proof and emailing the photo of the affected product and your D.O details (Delivery Order) to us at help@autokartz.com.</string>
+    <string name="ans5">After logging into your account, the status of your checkout history can be found under Order History. For orders via registered postage, a tracking number (article tracking number) will be given to you after the receipt given from our logistics partner.</string>
+    <string name="ans6">Members who ship their orders within India should expect to receive their orders within five (5) to ten (10) working days upon payment verification depending on the volume of orders received. If you experience delays in receiving your order, contact us immediately and we will help to confirm the status of your order.</string>
+    <string name="ans7">If you know the name of the part, you can use our search and advanced search feature. You can select your car make, model, year, and category of parts which will then provide you refined results. This can help you locate the right part in a few clicks. If you are confused about the part you need, or can’t find what you are looking for, or for any other query that you may have, Call or email us with no hesitation. We will resolve your query at the earliest.</string>
+    <string name="ans8">After registration, your free account has been created and you can access it any time. But before using it a user must verify their e-mail identification.</string>
+    <string name="ans9">Get the parts YOU want when you want. With Autokartz.com you are in touch to the major brands which specifically match the desired criteria of your car.</string>
+    <string name="ans10">You can view your order through an order number. Upon placing your order, you will be given a username and password that you can use to check your order via the order number. You can find this number when you open your account and check your order details. If you can not find the order number, you can call us at +91 97079 97079 anytime. Just provide us with the date of your order and your full name (the name in the billing section, not the one in the ship to section) so that we can retrieve the number.</string>
+    <string name="ans11">Right after the placement and confirmation of your order, it is automatically processed and forwarded to the warehouse electronically. Therefore, cancelling an order will not give the guarantee that the order will be cancelled. If you need to cancel an order, kindly do so (1) within 24 hours if the order is not shipped yet and (2) before your receipt of the Invoice-Payment voucher that will be sent to your email. You can call us at +91 97079 97079.</string>
+    <string name="ans12">No, we do not have a printed catalog that lists all our offered parts. But, you can find everything that you need when you check our selection online. You don not have to scan page by page because you will find all parts compatible with your vehicle in just a few mouse clicks.</string>
+    <string name="ans13">Very private. Very secure. Autokartz.com is tested regularly and is certified secure by McAfee, a leading online security software company. We also encrypt all information sent across the internet via the Secure Socket Layer technology to ensure its security.</string>
+    <string name="ans14">Yes. Upon shipping out of your package, we will send the tracking number to your email so that you can track your order.</string>
+
+
 </resources>
