@@ -25,6 +25,16 @@
         <item name="itemTextColor">@color/md_white_1000</item>
     </style>
 
+    <style name="MyProgressDialog" parent="Theme.AppCompat.Dialog">
+        <item name="colorPrimary">@color/app_color</item>
+        <item name="colorPrimaryDark">@color/app_color</item>
+        <item name="colorAccent">@color/app_color</item>
+        <item name="android:textColor">@color/app_color</item>
+        <item name="android:itemBackground">@color/app_color</item>
+        <item name="android:textColorSecondary">@color/app_color</item>
+    </style>
+
+
 
 
 

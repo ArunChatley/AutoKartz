@@ -12,4 +12,8 @@
 
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="customerService">Feel free to talk us about any query or feedback.(9am-7pm)</string>
+    <string name="callCenter">Call Center (10am -7pm working days +91 97079-97079)</string>
+    <string name="customerSupport">For Customer Support \ncustomercare@autokartz.com</string>
+    <string name="vistingCard">For Sales / Business Relations \n contactus@autokartz.com</string>
 </resources>

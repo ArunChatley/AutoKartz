@@ -53,6 +53,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profile_basicInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -80,6 +81,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profile_manageAddress"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -106,6 +108,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/profile_changePass"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -132,6 +135,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/profile_myReview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -158,6 +162,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/profile_registeredGarage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -198,6 +203,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profile_myGarage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -244,6 +250,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profile_myOrders"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -290,6 +297,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profile_myWallet"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -336,6 +344,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profile_customerService"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -382,6 +391,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profile_faqs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -429,6 +439,7 @@
 
 
             <LinearLayout
+                android:id="@+id/profile_feedBack"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"

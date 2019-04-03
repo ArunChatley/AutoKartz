@@ -111,7 +111,7 @@ public class FindGarageFragment extends Fragment {
 
     private void serviceGuideList() {
 
-        for (int i = 0; i <= 4; i++) {
+        for (int i = 0; i <= 3; i++) {
             serviceGuideList.add(new ServiceGuideModel("My AutoKartz Services", "24 Hours Available", R.mipmap.product_img));
         }
         recyclerView_serviceGuide.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));

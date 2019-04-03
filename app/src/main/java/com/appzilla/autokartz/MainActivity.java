@@ -2,6 +2,7 @@ package com.appzilla.autokartz;
 
 import android.support.annotation.NonNull;
 import android.support.design.widget.BottomNavigationView;
+import android.support.v4.app.Fragment;
 import android.support.v4.app.FragmentManager;
 import android.support.v4.app.FragmentTransaction;
 import android.support.v7.app.AppCompatActivity;
@@ -16,6 +17,7 @@ import com.appzilla.autokartz.Cartz.CartzFragment;
 import com.appzilla.autokartz.FindGarage.FindGarageFragment;
 import com.appzilla.autokartz.FindParts.FindPartsFragment;
 import com.appzilla.autokartz.Navigation.NavigationFragment;
+import com.appzilla.autokartz.Profile.BasicInformation.BasicInfoFragment;
 import com.appzilla.autokartz.Profile.ProfileFragment;
 import com.appzilla.autokartz.Search.SearchFragment;
 
@@ -144,7 +146,15 @@ public class MainActivity extends AppCompatActivity {
 //        ft.replace(R.id.container_corporate,new UserFragment());
 //        ft.commit();
 
+      //  loadFragment(new BasicInfoFragment());
 
+
+    }
+
+    private void loadFragment(Fragment fragment) {
+
+        FragmentManager fragmentManager = getSupportFragmentManager();
+        fragmentManager.beginTransaction().replace(R.id.container_parts, fragment).addToBackStack("").commit();
     }
 
     private void initializeViews() {
@@ -158,6 +168,8 @@ public class MainActivity extends AppCompatActivity {
 
 
     }
+
+
 
 
 }

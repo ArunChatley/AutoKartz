@@ -1,5 +1,6 @@
 package com.appzilla.autokartz.FindParts;
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
@@ -89,7 +90,6 @@ public class FindPartsFragment extends Fragment {
         viewPagerFirstBanner();
         actionViewPager();
 
-
         HotDeals();
         categoriesList();
         autoNewsList();
@@ -149,6 +149,10 @@ public class FindPartsFragment extends Fragment {
     }
 
     private void categoriesList() {
+        final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
+        dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
+        dialog.setMessage("Loading ......");
+        dialog.show();
 
         AndroidNetworking.get(Api.CATEGORIES)
                 .build()
@@ -176,12 +180,15 @@ public class FindPartsFragment extends Fragment {
                                 CategoriesAdapter calcAdapter = new CategoriesAdapter(ItemList(), context);
                                 recyclerView_Category.setAdapter(calcAdapter);
 
+                                dialog.dismiss();
+
                             }
 
                         } catch (JSONException e) {
                             e.printStackTrace();
 
                             Toast.makeText(context, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
+                            dialog.dismiss();
                         }
                     }
 
@@ -190,13 +197,14 @@ public class FindPartsFragment extends Fragment {
 
                         Log.i("Error ", "" + anError);
                         Toast.makeText(context, "Error " + anError.toString(), Toast.LENGTH_SHORT).show();
+                        dialog.dismiss();
 
                     }
                 });
     }
 
     private void autoNewsList() {
-        for (int i = 0; i <= 4; i++) {
+        for (int i = 0; i <= 3; i++) {
             autoNewsList.add(new AutoNewsModel("Today News Headlines", "news summary here", R.mipmap.product_img));
         }
         recyclerView_autoNews.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
