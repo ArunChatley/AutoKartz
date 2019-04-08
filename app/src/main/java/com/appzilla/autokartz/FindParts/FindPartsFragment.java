@@ -27,6 +27,7 @@ import com.appzilla.autokartz.FindParts.Categories.CategoriesModel;
 import com.appzilla.autokartz.FindParts.HotDeals.HotDealsAdpater;
 import com.appzilla.autokartz.FindParts.HotDeals.HotDealsModel;
 import com.appzilla.autokartz.R;
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import org.json.JSONArray;
@@ -46,7 +47,7 @@ public class FindPartsFragment extends Fragment {
 
     private View view;
     private Context context;
-    private ViewPager viewPager,viewPager_firstBanner;
+    private ViewPager viewPager, viewPager_firstBanner;
 
     private int images[] = {R.drawable.autokartz, R.drawable.banner_auto,
             R.drawable.banner_kartz, R.drawable.bannerkar};
@@ -55,12 +56,12 @@ public class FindPartsFragment extends Fragment {
 //            R.drawable.ic_launcher_background, R.drawable.ic_launcher_background};
 
     private MyCustomPagerAdapter myCustomPagerAdapter;
-    private ArrayList<CategoriesModel> arrayList = new ArrayList<CategoriesModel>();
+    private ArrayList<CategoriesModel> categoriesList = new ArrayList<CategoriesModel>();
     private ArrayList<HotDealsModel> hotDealList = new ArrayList<HotDealsModel>();
-    private ArrayList<AutoNewsModel> autoNewsList=new ArrayList<AutoNewsModel>();
-    private String nameObject,imageProduct;
-    private ArrayList<String> bannerName=new ArrayList<String>();
-    private RecyclerView recyclerView_Category, recyclerView_hotdeals,recyclerView_autoNews;
+    private ArrayList<AutoNewsModel> autoNewsList = new ArrayList<AutoNewsModel>();
+    private String nameObject, imageProduct;
+    private ArrayList<String> bannerName = new ArrayList<String>();
+    private RecyclerView recyclerView_Category, recyclerView_hotdeals, recyclerView_autoNews;
 
     int currentPage = 0;
     Timer timer;
@@ -101,8 +102,6 @@ public class FindPartsFragment extends Fragment {
     }
 
 
-
-
     private void intializeViews() {
         viewPager = view.findViewById(R.id.viewPager_parts);
         viewPager_firstBanner = view.findViewById(R.id.viewPager_firstBanner);
@@ -118,37 +117,44 @@ public class FindPartsFragment extends Fragment {
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override
                     public void onResponse(JSONObject response) {
+                        if ((response.optString("success")).equals("true")) {
+                            try {
+                                JSONArray data = response.getJSONObject("data").getJSONArray("hotdeals");
 
-                        try {
-                            JSONArray hotdealArray = response.getJSONArray("hotdeals");
-                            for (int i = 0; i <= hotdealArray.length() - 1; i++) {
+                                for (int i = 0; i <= data.length() - 1; i++) {
 
-                                String image_name = hotdealArray.getJSONObject(i).optString("image");
+                                    String hotdealImage = data.getJSONObject(i).optString("image");
 
-                                Log.i("image_name ", "" + image_name);
+                                    String name = data.getJSONObject(i).optString("name");
+                                    String price = data.getJSONObject(i).optString("price");
 
-                                recyclerView_hotdeals.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
-                                hotDealList.add(new HotDealsModel(image_name));
+                                    HotDealsModel hotDealsModel = new HotDealsModel();
+                                    hotDealsModel.setHotdeal_imageName(hotdealImage);
+                                    hotDealsModel.setProductName(name);
+                                    hotDealsModel.setPrice(price);
 
-                                HotDealsAdpater hotDealsAdpater = new HotDealsAdpater(context, hotDealList);
+                                    hotDealList.add(hotDealsModel);
 
+                                    recyclerView_hotdeals.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
+                                    HotDealsAdpater hotDealsAdpater = new HotDealsAdpater(context, hotDealList);
+                                    recyclerView_hotdeals.setAdapter(hotDealsAdpater);
 
-                                recyclerView_hotdeals.setAdapter(hotDealsAdpater);
-//                               Toast.makeText(context, ""+hotdealArray.toString(), Toast.LENGTH_SHORT).show();
+                                }
+
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                                Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
 
                             }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-//                            Toast.makeText(context, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
-                            Toast.makeText(context, "Something went Wrong ", Toast.LENGTH_SHORT).show();
                         }
+
                     }
 
                     @Override
                     public void onError(ANError anError) {
-//                        Toast.makeText(context, "Error find" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Error find" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
                         Toast.makeText(context, "Something went wrong" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
-                        Log.i("Error find parts ",""+anError.getErrorBody());
+                        Log.i("Error find parts ", "" + anError.getErrorBody());
 
                     }
                 });
@@ -156,10 +162,7 @@ public class FindPartsFragment extends Fragment {
 
     private void categoriesList() {
 
-//        arrayList.add(new CategoriesModel(R.drawable.banner_kartz,"Accessories","Abc"));
-//        recyclerView_Category.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
-
-        final ProgressDialog dialog = new ProgressDialog(context,R.style.MyProgressDialog);
+        final ProgressDialog dialog = new ProgressDialog(context, R.style.MyProgressDialog);
         dialog.setProgressStyle(ProgressDialog.STYLE_SPINNER);
         dialog.setMessage("Loading ......");
         dialog.show();
@@ -169,63 +172,66 @@ public class FindPartsFragment extends Fragment {
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override
                     public void onResponse(JSONObject response) {
-                        try {
-                            JSONArray categoriesJson = response.getJSONArray("categories");
 
-                            for (int i = 0; i <= categoriesJson.length() - 1; i++) {
+                        if ((response.opt("success")).equals(true)) {
+                            try {
+                                JSONArray categoryArray = response.getJSONObject("data").getJSONArray("categories");
+                                for (int i =0; i <= categoryArray.length()-1; i++) {
+                                    CategoriesModel categoriesModel = new CategoriesModel();
+                                    String name = categoryArray.getJSONObject(i).optString("name");
+
+                                    JSONArray adbannerArray=  categoryArray.getJSONObject(i).getJSONArray("adbanner");
+//                                    Log.i("name ",""+name);
 
 
-                                nameObject = categoriesJson.getJSONObject(i).optString("name");
 
-                                JSONArray adbannerArray=categoriesJson.getJSONObject(i).getJSONArray("adbanner");
-                                JSONArray productsArray=categoriesJson.getJSONObject(i).getJSONArray("products");
+//                                  Log.i("adbannerArray ",""+adbannerArray);
+//                                    Toast.makeText(context, ""+adbannerArray, Toast.LENGTH_SHORT).show();
 
-                                for (int j=0;j<=adbannerArray.length()-1;j++){
+                                  for (int j=0;j<=adbannerArray.length()-1;j++) {
+                                      String adbannerName = adbannerArray.getJSONObject(j).optString("name");
+                                      Log.i("adbannerName ",""+adbannerName);
+                                      bannerName.add(Api.BANNER_IMAGE_ROUTE+adbannerName);
+                                      categoriesModel.setImgArray(bannerName);
+                                      Log.i("Bannners ",""+bannerName);
 
-                                    bannerName.add(adbannerArray.getJSONObject(j).optString("name"));
+                                  }
+                                    categoriesModel.setCategoriesHeader(name);
+                                    categoriesList.add(categoriesModel);
+
+
+                                    recyclerView_Category.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false));
+                                    CategoriesAdapter categoriesAdapter = new CategoriesAdapter(categoriesList, context);
+                                    recyclerView_Category.setAdapter(categoriesAdapter);
+
+
+
 
                                 }
 
-                                for (int j=0;j<=productsArray.length()-1;j++){
-                                    imageProduct=adbannerArray.getJSONObject(j).optString("image");
-
-                                }
-
-
-
-                                arrayList.add(new CategoriesModel(R.drawable.bearing,nameObject,bannerName));
-
+                            } catch (JSONException e) {
+                                e.printStackTrace();
                             }
-
-
-                            final LinearLayoutManager layoutManager = new LinearLayoutManager(context);
-                            layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                            recyclerView_Category.setLayoutManager(layoutManager);
-
-                            CategoriesAdapter calcAdapter = new CategoriesAdapter(arrayList, context);
-                            recyclerView_Category.setAdapter(calcAdapter);
-
                             dialog.dismiss();
 
-                        } catch (JSONException e) {
-                            e.printStackTrace();
+                            Toast.makeText(context, "OK", Toast.LENGTH_SHORT).show();
 
+                        } else {
+                            dialog.dismiss();
                             Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
-//                            Toast.makeText(context, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
-                            dialog.dismiss();
                         }
+
                     }
 
                     @Override
                     public void onError(ANError anError) {
-                        Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
-
-                        Log.i("Error ", "" + anError);
-//                        Toast.makeText(context, "Error " + anError.toString(), Toast.LENGTH_SHORT).show();
                         dialog.dismiss();
-
+                        Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
                     }
                 });
+
+
+
     }
 
     private void autoNewsList() {
@@ -237,14 +243,6 @@ public class FindPartsFragment extends Fragment {
         recyclerView_autoNews.setAdapter(adapter);
     }
 
-
-//    public ArrayList<CategoriesModel> ItemList() {
-//        CategoriesModel obj1 = new CategoriesModel(R.drawable.autokartz, nameObject,bannerName);
-//
-//        arrayList.add(obj1);
-//
-//        return arrayList;
-//    }
 
     private void viewPagerFirstBanner() {
         myCustomPagerAdapter = new MyCustomPagerAdapter(context, images);

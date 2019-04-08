@@ -7,6 +7,7 @@ import android.support.v4.app.FragmentManager;
 import android.support.v4.view.ViewPager;
 import android.support.v7.app.AppCompatActivity;
 import android.support.v7.widget.RecyclerView;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -52,21 +53,24 @@ public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.My
 
 //        holder.categories_images.setImageResource(arrayList.get(position).getImage());
 
-        holder.categories_header.setText(arrayList.get(position).getCategoriesHeader());
+        CategoriesModel categoriesModel=arrayList.get(position);
+
+
+        holder.categories_header.setText(categoriesModel.getCategoriesHeader());
 
         holder.categories_images.setImageResource(arrayList.get(position).getImage());
 
-        holder.categories_header.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                Fragment fragment = new SubcatFragment();
-                FragmentManager fragmentManager = ((AppCompatActivity)context).getSupportFragmentManager();
-                fragmentManager.beginTransaction().replace(R.id.container_parts, fragment).addToBackStack("").commit();
-
-//                context.startActivity(new Intent(context, SubActivity.class));
-            }
-        });
+//        holder.categories_header.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//
+//                Fragment fragment = new SubcatFragment();
+//                FragmentManager fragmentManager = ((AppCompatActivity)context).getSupportFragmentManager();
+//                fragmentManager.beginTransaction().replace(R.id.container_parts, fragment).addToBackStack("").commit();
+//
+////                context.startActivity(new Intent(context, SubActivity.class));
+//            }
+//        });
         // String image_url= Api.HOT_DEALS_PRODUCTS_IMAGE_ROUTE+arrayList.get(position).getBannerName();
 
        /* for (int i=0;i<arrayImages.length;i++){
@@ -74,8 +78,9 @@ public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.My
         }
        */
         // Glide.with(context).load(image_url).into(holder.categories_images);
+        Log.i("CategoryModel ",""+categoriesModel.getImgArray());
 
-        holder.categories_ViewPager.setAdapter(new CategoriesPagerAdapter(context, arrayList.get(position).getImgArray()));
+        holder.categories_ViewPager.setAdapter(new CategoriesPagerAdapter(context, categoriesModel.getImgArray()));
 
     }
 

@@ -126,7 +126,7 @@ public class FindGarageFragment extends Fragment {
 
         bookingsList.add(new BookingsModel("Name","Date"));
         for (int i=0;i<=4;i++){
-        bookingsList.add(new BookingsModel("Sachin Yadav","2019-01-30"));
+        bookingsList.add(new BookingsModel("Sahil Bansal","2019-01-30"));
 
         }
                 recyclerView_bookings.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));

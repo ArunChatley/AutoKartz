@@ -52,13 +52,13 @@ public class CategoriesPagerAdapter extends PagerAdapter {
         ImageView imageView=new ImageView(context);
 
         Picasso.get()
-                .load( Api.BANNER_IMAGE_ROUTE+arrayList.get(position))
+                .load( arrayList.get(position))
                 .fit()
                 .centerCrop()
                 .into(imageView);
         container.addView(imageView);
 
-        Log.i("HamARI iMAGES KA uRL ",""+Api.BANNER_IMAGE_ROUTE+arrayList.get(position));
+//        Log.i("HamARI iMAGES KA uRL ",""+Api.BANNER_IMAGE_ROUTE+arrayList.get(position));
         return imageView;
 
     }

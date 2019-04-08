@@ -14,17 +14,6 @@ public class CategoriesModel {
     public CategoriesModel() {
     }
 
-    public CategoriesModel(int image, String categoriesHeader, ArrayList<String> imgArray) {
-        this.image = image;
-        this.categoriesHeader = categoriesHeader;
-        this.imgArray = imgArray;
-    }
-
-//    public CategoriesModel(int image, String categoriesHeader, String[] bannerName) {
-//        this.image = image;
-//        this.categoriesHeader = categoriesHeader;
-//        this.bannerName = bannerName;
-//    }
 
 
     public ArrayList<String> getImgArray() {

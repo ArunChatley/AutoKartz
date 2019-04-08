@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import com.appzilla.autokartz.API.Api;
 import com.appzilla.autokartz.R;
@@ -41,12 +42,17 @@ public class HotDealsAdpater extends RecyclerView.Adapter<HotDealsAdpater.HotDea
 
     @Override
     public void onBindViewHolder(@NonNull HotDealViewHolder hotDealViewHolder, int i) {
-//        hotDealViewHolder.image_hotdeal.setImageResource();
 
-        String url= Api.HOT_DEALS_PRODUCTS_IMAGE_ROUTE
-                +arrayList.get(i).getHotdeal_imageName();
+        HotDealsModel hotDealsModel=arrayList.get(i);
 
-        Glide.with(context).load(url).into(hotDealViewHolder.image_hotdeal);
+        Glide.with(context).load(Api.HOT_DEALS_PRODUCTS_IMAGE_ROUTE
+                +hotDealsModel.getHotdeal_imageName()).into(hotDealViewHolder.image_hotdeal);
+
+        hotDealViewHolder.hotDeal_product.setText(hotDealsModel.getProductName());
+        hotDealViewHolder.hotDeal_price.setText("₹"+hotDealsModel.getPrice());
+
+
+
     }
 
     @Override
@@ -56,11 +62,14 @@ public class HotDealsAdpater extends RecyclerView.Adapter<HotDealsAdpater.HotDea
 
     class HotDealViewHolder extends RecyclerView.ViewHolder{
         ImageView image_hotdeal;
+        TextView hotDeal_product,hotDeal_price;
 
         public HotDealViewHolder(@NonNull View itemView) {
             super(itemView);
 
             image_hotdeal=itemView.findViewById(R.id.image_hotdeal);
+            hotDeal_product=itemView.findViewById(R.id.hotDeal_product);
+            hotDeal_price=itemView.findViewById(R.id.hotDeal_price);
         }
     }
 }

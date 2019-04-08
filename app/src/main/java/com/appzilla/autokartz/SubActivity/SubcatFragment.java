@@ -69,26 +69,20 @@ public class SubcatFragment extends Fragment {
 
                                 Log.i("image_name ", "" + image_name);
 
-                                recyclerView_subCategoried.setLayoutManager(new StaggeredGridLayoutManager(2,1));
-                                hotDealList.add(new HotDealsModel(image_name));
-
                                 HotDealsAdpater hotDealsAdpater = new HotDealsAdpater(context, hotDealList);
 
 
                                 recyclerView_subCategoried.setAdapter(hotDealsAdpater);
-//                               Toast.makeText(context, ""+hotdealArray.toString(), Toast.LENGTH_SHORT).show();
 
                             }
                         } catch (JSONException e) {
                             e.printStackTrace();
-//                            Toast.makeText(context, "Exception " + e.toString(), Toast.LENGTH_SHORT).show();
                             Toast.makeText(context, "Something went Wrong ", Toast.LENGTH_SHORT).show();
                         }
                     }
 
                     @Override
                     public void onError(ANError anError) {
-//                        Toast.makeText(context, "Error find" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
                         Toast.makeText(context, "Something went wrong" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
                         Log.i("Error find parts ",""+anError.getErrorBody());
 

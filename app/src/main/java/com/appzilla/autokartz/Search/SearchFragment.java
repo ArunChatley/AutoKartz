@@ -70,40 +70,46 @@ public class SearchFragment extends Fragment {
                 .getAsJSONObject(new JSONObjectRequestListener() {
                     @Override
                     public void onResponse(JSONObject response) {
+                        if ((response.optString("success")).equals("true")) {
+                            try {
+                                JSONArray data = response.getJSONObject("data").getJSONArray("hotdeals");
 
-                        try {
-                            JSONArray hotdealArray=response.getJSONArray("hotdeals");
-                            for (int i=0;i<=hotdealArray.length()-1;i++){
+                                for (int i = 0; i <= data.length() - 1; i++) {
 
-                                String image_name=hotdealArray.getJSONObject(i).optString("image");
+                                    String hotdealImage = data.getJSONObject(i).optString("image");
 
-                                Log.i("image_name ",""+image_name);
-                                hotDealList.add(new HotDealsModel(image_name));
-                                HotDealsAdpater hotDealsAdpater=new HotDealsAdpater(context,hotDealList);
+                                    String name = data.getJSONObject(i).optString("name");
+                                    String price = data.getJSONObject(i).optString("price");
 
-                                recyclerView_searchfrag.setLayoutManager(new StaggeredGridLayoutManager(2,1));
+                                    HotDealsModel hotDealsModel = new HotDealsModel();
+                                    hotDealsModel.setHotdeal_imageName(hotdealImage);
+                                    hotDealsModel.setProductName(name);
+                                    hotDealsModel.setPrice(price);
+
+                                    hotDealList.add(hotDealsModel);
+                                    recyclerView_searchfrag.setLayoutManager(new StaggeredGridLayoutManager(2,1));
+                                    HotDealsAdpater hotDealsAdpater=new HotDealsAdpater(context,hotDealList);
+                                    recyclerView_searchfrag.setAdapter(hotDealsAdpater);
 
 
-                                recyclerView_searchfrag.setAdapter(hotDealsAdpater);
-//                               Toast.makeText(context, ""+hotdealArray.toString(), Toast.LENGTH_SHORT).show();
+                                }
+
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                                Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
 
                             }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                            Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
-
-//                            Toast.makeText(context, "Exception "+e.toString(), Toast.LENGTH_SHORT).show();
                         }
                     }
 
                     @Override
                     public void onError(ANError anError) {
-                        Toast.makeText(context, "Something Went Wrong", Toast.LENGTH_SHORT).show();
-
-//                        Toast.makeText(context, "Error "+anError, Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Error find" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, "Something went wrong" + anError.getErrorBody(), Toast.LENGTH_SHORT).show();
+                        Log.i("Error find parts ", "" + anError.getErrorBody());
 
                     }
                 });
-    }
 
+    }
 }

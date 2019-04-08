@@ -6,11 +6,12 @@
 
 
     <color name="transparent">#80FFFFFF</color>
+    <color name="new_color">#FF7A08</color>
 
     <color name="app_color">#22303D</color>
     <color name="color_white">#FFF</color>
-    <color name="color_orange">#FF5722</color>
-    <color name="orange">#FF3D00</color>
+    <color name="color_orange">#FF7A08</color>
+    <color name="orange">#FF7A08</color>
 
     <color name="md_red_50">#FFEBEE</color>
     <color name="md_red_100">#FFCDD2</color>
